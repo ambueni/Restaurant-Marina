@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina Restaurant à Barumbu, Kinshasa : repas, livraison, réservation</title>
+<meta name="description" content="Marina Restaurant à Barumbu, Kinshasa : repas naturels préparés sur place, réservation de table, plats à emporter et livraison à la maison.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Marina Restaurant à Barumbu, Kinshasa : repas, livraison, réservation">
+<meta property="og:description" content="Repas naturels, réservation de table et livraison à la maison, à Barumbu, Kinshasa.">
+<meta name="theme-color" content="#0f2a5f">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="icon" href="images/icone-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/icone-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Cinzel:wght@700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#carte">Aller à la carte</a>
+<header class="tete">
+  <a class="marque" href="#haut"><img id="logo" src="images/icone.svg" alt="" width="54" height="54"><span id="nom" class="nom-luxe"><b>Marina</b><i>Restaurant</i></span></a>
+  <button id="ouvrir-menu" class="menu-bouton" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#carte">La carte</a><a href="#services">Services</a><a href="equipe.html">Notre équipe</a><a href="#evenements">Événements</a><a href="#galerie">Photos</a><a href="#avis">Avis</a><a href="#contact">Contact</a>
+    <a class="bouton" href="#reserver">Réserver</a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="hero">
+    <div class="hero-texte">
+      <h1 id="titre">Le goût de Kinshasa, servi à Barumbu</h1>
+      <p id="intro"></p><a id="adresse-accueil" class="adresse-accueil" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="adresse-accueil-texte"></span></a>
+      <p class="actions"><a class="bouton" href="#carte">Commander un repas</a><a class="bouton clair" href="#reserver">Réserver une table</a></p>
+    </div>
+    <div class="hero-photos">
+      <img class="grande" src="images/accueil-pondu.jpg" alt="Pondu servi sur du riz blanc" width="1100" height="917" fetchpriority="high">
+      <img class="petite" src="images/plat-poisson.jpg" alt="Poisson grillé entier avec des frites" width="800" height="600">
+      
+    </div>
+  </section>
+
+  <section id="offres" class="offres or" aria-label="Offres du moment" hidden></section>
+
+  <section id="carte" class="bande">
+    <h2>La carte</h2>
+    <p id="note-carte" class="note"></p>
+    <div id="filtres" class="filtres" role="group" aria-label="Choisir une catégorie"></div>
+    <div id="plats" class="plats"></div>
+  </section>
+
+  <section id="commander" class="bande ciel">
+    <div class="deux">
+      <div>
+        <h2>Votre commande</h2>
+        <div id="panier" aria-live="polite"></div>
+        <p id="infos-livraison"></p>
+      </div>
+      <form id="form-commande">
+        <label for="c-mode">Comment voulez-vous manger ?</label>
+        <select id="c-mode" name="mode"><option>Livraison à la maison</option><option>À emporter</option><option>Sur place</option></select>
+        <label for="c-nom">Votre nom</label><input id="c-nom" name="nom" autocomplete="name" required>
+        <label for="c-tel">Votre téléphone</label><input id="c-tel" name="tel" type="tel" autocomplete="tel" required>
+        <div id="bloc-adresse"><label for="c-adresse">Adresse de livraison</label><input id="c-adresse" name="adresse" autocomplete="street-address" required></div>
+        <label for="c-note">Allergies ou demande particulière</label><textarea id="c-note" name="note" rows="2"></textarea>
+        <button class="bouton" type="submit">Préparer ma commande</button>
+        <div class="retour" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="services" class="bande nuit">
+    <h2>Toute une équipe à votre service</h2>
+    <ul id="liste-services" class="services"></ul>
+  </section>
+
+  <section id="cuisine" class="bande">
+    <div class="intro-cuisine"><h2 id="cuisine-titre"></h2><p id="cuisine-texte"></p></div>
+    <ol id="etapes" class="etapes"></ol>
+  </section>
+
+  <section id="table" class="bande ciel">
+    <div class="deux">
+      <img class="couvert" src="images/table-dressee.webp" alt="Des tables dressées dans une salle de restaurant" width="900" height="675" loading="lazy">
+      <div><h2>Une table propre, chaque fois</h2><dl id="vaisselle"></dl></div>
+    </div>
+  </section>
+
+  <section id="galerie" class="bande">
+    <h2>En photos</h2>
+    <p id="galerie-note" class="note" hidden>Dessins provisoires, en attendant vos photos.</p>
+    <div id="photos" class="photos"></div>
+  </section>
+
+  <section id="evenements" class="bande nuit">
+    <h2>Vos événements chez nous</h2>
+    <div class="deux">
+      <ul id="liste-evenements" class="services colonne"></ul>
+      <form id="form-evenement">
+        <label for="e-type">Votre événement</label><select id="e-type" name="type"></select>
+        <div class="paire">
+          <div><label for="e-date">Date souhaitée</label><input id="e-date" name="date" type="date" required></div>
+          <div><label for="e-pers">Invités</label><input id="e-pers" name="personnes" type="number" min="1" max="2000" required></div>
+        </div>
+        <label for="e-nom">Votre nom</label><input id="e-nom" name="nom" autocomplete="name" required>
+        <label for="e-tel">Votre téléphone</label><input id="e-tel" name="tel" type="tel" autocomplete="tel" required>
+        <label for="e-note">Vos souhaits</label><textarea id="e-note" name="note" rows="2"></textarea>
+        <button class="bouton" type="submit">Préparer ma demande</button>
+        <div class="retour" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="avis" class="bande ciel">
+    <div class="deux">
+      <div><h2>L'avis de nos clients</h2><div id="liste-avis"></div></div>
+      <form id="form-avis">
+        <label for="a-note">Votre note</label>
+        <select id="a-note" name="note"><option value="5">5 sur 5</option><option value="4">4 sur 5</option><option value="3">3 sur 5</option><option value="2">2 sur 5</option><option value="1">1 sur 5</option></select>
+        <label for="a-nom">Votre prénom</label><input id="a-nom" name="nom" autocomplete="given-name" required>
+        <label for="a-texte">Votre avis</label><textarea id="a-texte" name="texte" rows="3" maxlength="600" required></textarea>
+        <label class="case"><input id="a-accord" type="checkbox" required> J'accepte que mon prénom et mon avis soient publiés sur ce site.</label>
+        <button class="bouton" type="submit">Préparer mon avis</button>
+        <div class="retour" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="sections"></div>
+
+  <section id="reserver" class="bande or">
+    <div class="deux">
+      <div><h2>Réserver une table</h2><p>Donnez-nous la date, l'heure et le nombre de personnes. Le restaurant vous répond pour confirmer.</p></div>
+      <form id="form-resa">
+        <div class="paire">
+          <div><label for="r-date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div><label for="r-heure">Heure</label><input id="r-heure" name="heure" type="time" required></div>
+        </div>
+        <label for="r-pers">Nombre de personnes</label><input id="r-pers" name="personnes" type="number" min="1" max="200" value="2" required>
+        <label for="r-nom">Votre nom</label><input id="r-nom" name="nom" autocomplete="name" required>
+        <label for="r-tel">Votre téléphone</label><input id="r-tel" name="tel" type="tel" autocomplete="tel" required>
+        <label for="r-note">Occasion, allergies ou autre demande</label><textarea id="r-note" name="note" rows="2"></textarea>
+        <button class="bouton" type="submit">Réserver par WhatsApp</button>
+        <div class="retour" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="bande">
+    <h2>Nous trouver et nous joindre</h2>
+    <div class="deux"><div id="coordonnees"></div><div><h3>Horaires</h3><div id="horaires"></div></div></div>
+    <div class="partage">
+      <h3>Partager ce restaurant</h3>
+      <p>
+        <button type="button" class="bouton" data-partage="whatsapp">WhatsApp</button>
+        <button type="button" class="bouton" data-partage="facebook">Facebook</button>
+        <button type="button" class="bouton" data-partage="tiktok">TikTok</button>
+        <button type="button" class="bouton" data-partage="instagram">Instagram</button>
+        <button type="button" class="bouton pale" data-partage="copier">Copier le lien</button>
+      </p>
+      <p id="partage-etat" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="grande-photo" aria-label="Photo agrandie">
+  <img alt=""><p></p>
+  <div><button type="button" class="bouton clair" data-photo-pas="-1">Précédente</button><button type="button" class="bouton clair" data-photo-pas="1">Suivante</button><button type="button" class="bouton clair" data-photo-pas="0">Fermer</button></div>
+</dialog>
+
+<footer class="bande nuit"><p id="pied"></p><p id="pied-infos"></p><p><a href="mentions.html">Mentions légales et confidentialité</a> · <a href="technologie.html">Technologie du site</a> · <a href="#haut">Retour en haut</a></p></footer>
+<a id="barre" class="barre" href="#commander" hidden></a>
+<noscript><p style="padding:20px">Activez JavaScript pour voir la carte et commander.</p></noscript>
+<script src="contenu.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

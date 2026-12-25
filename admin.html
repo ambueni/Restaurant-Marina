@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Modifier le site</title>
+<link rel="icon" href="images/icone.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--t:#0f2a5f;--p:#e6f4fc;--o:#f0b429}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--t);background:#fff;font:16px/1.5 "Albert Sans","Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:3;background:var(--t);color:#fff;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 20px}
+h1{font-size:21px;margin:0;margin-right:auto}h2{font-size:26px;line-height:1.1;margin:0 0 6px}
+#etat{font-size:15px}header a{color:#fff;font-weight:600;padding:10px 0}
+button{min-height:44px;border:0;border-radius:999px;padding:8px 18px;font:600 16px/1.2 "Albert Sans","Segoe UI",sans-serif;background:var(--p);color:var(--t);cursor:pointer}
+button.fort{background:var(--o)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#page{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}
+#gauche{padding:20px}#onglets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+#onglets [aria-pressed=true]{background:var(--t);color:#fff}
+iframe{position:sticky;top:68px;width:100%;height:calc(100vh - 68px);border:0;border-left:1px solid #c7d8e8;background:var(--p)}
+label{display:block;font-weight:600;margin-top:14px}label small{display:block;font-weight:400;font-size:14px}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:10px 12px;border:1.5px solid #7088b0;border-radius:10px;background:#fff;color:inherit;font:inherit}
+input[type=color]{width:90px;padding:4px}
+label.case{display:flex;gap:10px;align-items:center;min-height:44px}.case input{width:22px;min-height:22px;margin:0}
+details{border-radius:14px;background:var(--p);margin-top:10px;padding:0 16px}summary{cursor:pointer;font-weight:600;padding:13px 0}
+details[open]{padding-bottom:16px}details button{background:#fff}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.vue{display:block;max-width:180px;max-height:130px;border-radius:10px;margin-top:8px}
+#avis{background:var(--o);padding:12px 20px}#avis button{background:#fff;margin:4px 4px 4px 8px}
+@media(max-width:900px){#page{grid-template-columns:minmax(0,1fr)}iframe{position:static;height:80vh;border:0}}
+</style>
+</head>
+<body>
+<header><h1>Modifier le site</h1><span id="etat" role="status">Aucun changement</span><a href="affiche.html" target="_blank">Affiche et QR code</a><button id="enregistrer" class="fort">Enregistrer</button></header>
+<div id="avis" hidden></div>
+<div id="page">
+  <div id="gauche"><div id="onglets" role="group" aria-label="Rubriques"></div><div id="champs"></div></div>
+  <iframe id="apercu" src="index.html" title="Aperçu du site"></iframe>
+</div>
+<script src="contenu.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Affiche et QR code</title>
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Cinzel:wght@700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:#0f2a5f;background:#e6f4fc;font:17px/1.5 "Albert Sans","Segoe UI",sans-serif}
+.outils{background:#fff;padding:20px max(16px,4vw)}h1{font-size:28px;line-height:1.1;margin:0 0 14px}
+.champs{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.champs label{font-weight:600;flex:1 1 260px}
+input,select{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;border:1.5px solid #7088b0;border-radius:10px;font:inherit;color:inherit;background:#fff}
+button{min-height:48px;border:0;border-radius:999px;padding:10px 26px;background:#0f2a5f;color:#fff;font:600 17px/1 "Albert Sans","Segoe UI",sans-serif;cursor:pointer}button:disabled{opacity:.4}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+#message{margin:12px 0 0;font-weight:600}
+#feuille{width:min(210mm,calc(100vw - 32px));margin:24px auto;background:#fff;display:grid}
+#feuille.table{grid-template-columns:1fr 1fr}
+.carte{container-type:inline-size;aspect-ratio:210/296;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:#0f2a5f;color:#fff;padding:9% 8%;border:1px dashed #82c8f0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.carte .logo{width:24cqw}.nom{font:700 13cqw/1 Cinzel,Georgia,serif;margin-top:2cqw;text-transform:uppercase;overflow-wrap:anywhere}.nom small{display:block;font-size:.42em;letter-spacing:.16em;color:#f0b429;margin-top:2cqw}
+.qr{background:#fff;border-radius:4cqw;padding:2cqw;width:52cqw}.qr svg{display:block;width:100%;height:auto}
+.appel{font-weight:800;font-size:7cqw;line-height:1.1}.url{font-size:3.4cqw;margin-top:2cqw;overflow-wrap:anywhere}
+@page{size:A4;margin:0}
+@media print{.outils{display:none}body{background:#fff}#feuille{width:210mm;margin:0}.carte{border-color:#fff}}
+</style>
+</head>
+<body>
+<div class="outils">
+  <h1>Affiche et QR code</h1>
+  <div class="champs">
+    <label for="adresse">Adresse de votre site en ligne<input id="adresse" type="url" placeholder="https://"></label>
+    <label for="format">Format<select id="format"><option value="table">Quatre cartes de table par feuille</option><option value="mur">Une grande affiche A4</option></select></label>
+    <label for="appel">Phrase<input id="appel" value="Voir la carte et commander" maxlength="60"></label>
+    <button id="imprimer" type="button" disabled>Imprimer</button>
+  </div>
+  <p id="message" role="status"></p>
+</div>
+<div id="feuille" hidden></div>
+<script src="contenu.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), S = window.SITE;
+  const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('adresse').value = S.reglages.adresseSite || '';
+  function dessiner() {
+    const v = $('adresse').value.trim(), f = $('feuille'); let u = null;
+    f.hidden = $('imprimer').disabled = true;
+    if (!v) { $('message').textContent = 'Écrivez l’adresse de votre site. Vous l’aurez après la mise en ligne.'; return; }
+    try { u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v); } catch { /* adresse incomplète */ }
+    if (!u || !u.hostname.includes('.') && u.hostname !== 'localhost') { $('message').textContent = 'Cette adresse n’est pas complète. Exemple de forme : https://nom-du-site.com'; return; }
+    if (/^(localhost|(127|10)(\.\d+){3}|(192\.168|169\.254|172\.(1[6-9]|2\d|3[01]))(\.\d+){2})$/.test(u.hostname)) { $('message').textContent = 'Cette adresse marche seulement chez vous, sur votre ordinateur ou votre Wi-Fi. Un client ne pourrait pas l’ouvrir : attendez la mise en ligne.'; return; }
+    if (typeof qrcode === 'undefined') { $('message').textContent = 'Le QR code a besoin d’Internet. Vérifiez la connexion, puis rechargez la page.'; return; }
+    const q = qrcode(0, 'M'); q.addData(u.href); q.make();
+    const [mot, ...suite] = S.restaurant.nom.trim().split(/\s+/), mur = $('format').value === 'mur';
+    const carte = `<div class="carte"><div><img class="logo" src="images/icone.svg" alt=""><div class="nom">${e(mot)}${suite.length ? `<small>${e(suite.join(' '))}</small>` : ''}</div></div><div class="qr">${q.createSvgTag({ cellSize: 8, margin: 32, scalable: true })}</div><div><div class="appel">${e($('appel').value)}</div><div class="url">${e(u.href.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</div></div></div>`;
+    f.className = mur ? '' : 'table'; f.innerHTML = carte.repeat(mur ? 1 : 4);
+    f.hidden = $('imprimer').disabled = false;
+    $('message').textContent = 'Testez le QR code avec votre téléphone avant d’imprimer en grand nombre.';
+  }
+  ['adresse', 'format', 'appel'].forEach(id => $(id).addEventListener('input', dessiner));
+  $('imprimer').addEventListener('click', () => print());
+  dessiner();
+}
+</script>
+</body>
+</html>

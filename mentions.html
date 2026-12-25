@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentions légales – Marina Restaurant</title>
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Cinzel:wght@700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="tete">
+  <a class="marque" href="index.html"><img src="images/icone.svg" alt="" width="54" height="54"><span class="nom-luxe"><b>Marina</b><i>Restaurant</i></span></a>
+  <a class="bouton" href="index.html">Accueil</a>
+</header>
+<main>
+  <section class="bande ciel"><h1>Mentions légales et confidentialité</h1></section>
+  <section class="bande"><div class="legal">
+    <h2>Qui publie ce site</h2>
+    <div id="editeur"></div>
+    <h2>Vos informations</h2>
+    <p>Quand vous préparez une commande, une réservation, une demande d'événement ou un avis, votre texte reste dans votre navigateur. Ce site ne l'enregistre pas.</p>
+    <p>Le restaurant le reçoit seulement si vous l'envoyez vous-même par WhatsApp ou par e-mail. Il s'en sert pour vous répondre et préparer votre demande. WhatsApp et votre service d'e-mail appliquent leurs propres règles.</p>
+    <p>Un avis est publié seulement avec votre accord. Vous pouvez demander son retrait à tout moment.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander à voir, corriger ou effacer les informations que vous avez envoyées au restaurant.</p>
+    <p id="droits"></p>
+    <h2>Cookies et services extérieurs</h2>
+    <p>Ce site ne dépose pas de cookie publicitaire et ne mesure pas votre visite.</p>
+    <p>Les polices d'écriture viennent de Google Fonts : votre navigateur contacte donc Google, qui reçoit votre adresse IP. Les liens vers WhatsApp, Facebook, Instagram, TikTok et Google Maps ouvrent ces services seulement quand vous cliquez.</p>
+    <h2>Crédit photo</h2>
+    <p>Photo du pondu : <a href="https://commons.wikimedia.org/wiki/File:ISOMBE.jpg" target="_blank" rel="noopener">« ISOMBE » (feuilles de manioc)</a>, par Mutiganda, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, image recadrée.</p>
+    <p>Photos sous licence <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a>, images recadrées : salade d'avocat, <a href="https://www.flickr.com/photos/12052457@N06/3031681758" target="_blank" rel="noopener">« Lunch - Tomato and Avocado Salad »</a> par E Vön Zita ; jus d'ananas, <a href="https://www.flickr.com/photos/82072056@N00/4390844213" target="_blank" rel="noopener">« pineapple juice, and condiments »</a> par PinkMoose ; beignets, <a href="https://www.flickr.com/photos/37834171@N03/3738138649" target="_blank" rel="noopener">« Mandazis »</a> par 'Bacardi' ; crêpe, <a href="https://www.flickr.com/photos/34948727@N00/6700301765" target="_blank" rel="noopener">« Creme brûlée crepe »</a> par ultrakml.</p>
+    <p>Photos sous <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">licence Pexels</a>, images recadrées : poulet, <a href="https://www.pexels.com/photo/plate-of-rice-with-grilled-chicken-and-vegetables-36982101/" target="_blank" rel="noopener">photo de rakhmat suwandi</a> ; assiette du jardin, <a href="https://www.pexels.com/photo/cooked-food-in-ceramic-bowl-10695968/" target="_blank" rel="noopener">photo de Skyler Ewing</a> ; gâteau d'anniversaire, <a href="https://www.pexels.com/photo/birthday-cake-with-a-candle-on-a-wooden-table-20058450/" target="_blank" rel="noopener">photo de Natalia Zhuk</a>.</p>
+    <p>Photo du jus de bissap :<a href="https://commons.wikimedia.org/wiki/File:%D8%B9%D8%B5%D9%8A%D8%B1_%D8%A7%D9%84%D9%83%D8%B1%D9%83%D8%AF%D9%8A%D9%87.jpg" target="_blank" rel="noopener">« عصير الكركديه » (jus d'hibiscus)</a>, par Justwiki, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, image recadrée.</p>
+  </div></section>
+</main>
+<footer class="bande nuit"><p><a href="index.html">Retour à l'accueil</a></p></footer>
+<script src="contenu.js"></script>
+<script>
+{
+  const { legal: l, contact: c, restaurant: r } = window.SITE;
+  const ligne = (nom, v) => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = nom + ' : '; p.append(b, v || 'à compléter'); return p; };
+  document.getElementById('editeur').append(ligne('Restaurant', r.nom), ligne('Propriétaire ou société', l.editeur), ligne('Responsable de la publication', l.responsable), ligne('Numéro d’immatriculation', l.immatriculation), ligne('Adresse', c.adresse), ligne('Téléphone', c.telephone), ligne('E-mail', c.email), ligne('Hébergeur du site', l.hebergeur));
+  const joindre = [c.email, c.telephone].filter(Boolean).join(' ou ');
+  document.getElementById('droits').textContent = 'Pour cela, contactez le restaurant : ' + (joindre || 'coordonnées à compléter') + '.';
+}
+</script>
+</body>
+</html>

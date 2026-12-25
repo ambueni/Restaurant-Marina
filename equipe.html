@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre équipe – Marina Restaurant</title>
+<meta name="description" content="Les personnes qui vous accueillent, cuisinent et vous servent à Marina Restaurant, à Barumbu, Kinshasa.">
+<meta name="theme-color" content="#0f2a5f">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Cinzel:wght@700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="tete">
+  <a class="marque" href="index.html"><img src="images/icone.svg" alt="" width="54" height="54"><span class="nom-luxe"><b>Marina</b><i>Restaurant</i></span></a>
+  <a class="bouton" href="index.html">Accueil</a>
+</header>
+<main>
+  <section class="bande ciel">
+    <h1>Notre équipe</h1>
+    <p class="chapeau">Les personnes qui vous accueillent, cuisinent et vous servent.</p>
+  </section>
+  <section class="bande">
+    <ul id="liste-equipe" class="equipe"></ul>
+    <noscript><p>Activez JavaScript pour voir l'équipe.</p></noscript>
+  </section>
+</main>
+<footer class="bande nuit"><p><a href="index.html">Retour à Marina Restaurant</a></p></footer>
+<script src="contenu.js"></script>
+<script>
+  // Les noms et les fonctions viennent de contenu.js (rubrique « Équipe » dans admin.html)
+  document.getElementById('liste-equipe').append(...(window.SITE.equipe || []).filter(x => x.nom).map(x => {
+    const li = document.createElement('li'), nom = document.createElement('h2'), fonction = document.createElement('p');
+    nom.textContent = x.nom; fonction.textContent = x.fonction;
+    li.append(nom, fonction);
+    return li;
+  }));
+</script>
+</body>
+</html>
