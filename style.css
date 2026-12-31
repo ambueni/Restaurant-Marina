@@ -71,6 +71,10 @@ form .bouton{margin-top:20px;width:100%}
 .services svg{flex:none;width:60px;height:60px;color:var(--or)}
 .services p{margin-top:4px;color:#dbe8f6}
 .intro-cuisine{max-width:680px;font-size:19px}
+.cuisine-duo{align-items:center}
+.photo-legende{margin:0}.photo-legende figcaption{margin-top:8px;font-size:15px}
+.photo-cuisine div{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo-cuisine img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:53% 50%;border-radius:18px}.photo-cuisine img:first-child{object-position:85% 50%}
 .etapes{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:40px;gap:28px 0}
 .etapes li{position:relative;padding:34px 24px 0 0}
 .etapes li::before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--ciel)}

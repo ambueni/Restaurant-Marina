@@ -10,7 +10,7 @@ window.SITE = {
   "contact": {
     "telephone": "+243 900 356 931",
     "whatsapp": "+243 897 969 669",
-    "email": "",
+    "email": "ambuenimarina@gmail.com",
     "adresse": "Barumbu, avenue Joli n°15, Quartier Parc, Kinshasa",
     "facebook": "",
     "instagram": "",
@@ -110,9 +110,9 @@ window.SITE = {
     { "nom": "Repas d'entreprise", "texte": "Déjeuner d'équipe, réunion ou fin d'année, à l'heure qui vous convient.", "icone": "entreprise" }
   ],
   "legal": {
-    "editeur": "",
-    "responsable": "",
-    "immatriculation": "",
-    "hebergeur": ""
+    "editeur": "Marina Ambueni",
+    "responsable": "Marina Ambueni",
+    "immatriculation": "Aucun",
+    "hebergeur": "Cloudflare"
   }
 };
